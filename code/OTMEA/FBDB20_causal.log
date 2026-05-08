@@ -1,0 +1,45 @@
+INFO - 05/07/26 17:48:03 - 0:00:00 - ============ Initialized logger ============
+INFO - 05/07/26 17:48:03 - 0:00:00 - The experiment will be stored in /data0/hwx/OTMEA/data/mmkg/dump/0507-ICASSP_OTMEA_sf_1_500-Norm/OTMEA_FBDB15K_0.2_v1_norm_0.2
+                                     
+INFO - 05/07/26 17:48:03 - 0:00:00 - Running command: python main.py --gpu 0 --eval_epoch 1 --only_test 0 --model_name OTMEA --data_choice FBDB15K --data_split norm --data_rate '0.2' --epoch 100 --lr '5e-4' --hidden_units '300,300,300' --save_model 0 --batch_size 4000 --random_seed 42 --exp_name 'ICASSP_OTMEA_sf_1_500-Norm' --exp_id 'v1_norm_0.2' --workers 12 --dist 0 --accumulation_steps 1 --scheduler cos --attr_dim 300 --img_dim 300 --name_dim 300 --char_dim 300 --hidden_size 300 --tau '0.1' --structure_encoder gat --num_attention_heads 1 --num_hidden_layers 1 --use_surface 1 --use_intermediate 1 --enable_sota --enable_causal 1 --replay 0
+
+/data0/hwx/OTMEA/code/OTMEA/main.py:44: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  self.scaler = GradScaler()
+INFO - 05/07/26 17:48:05 - 0:00:02 - 94.56% entities have images
+INFO - 05/07/26 17:48:05 - 0:00:02 - image feature shape:(27793, 4096)
+INFO - 05/07/26 17:48:05 - 0:00:02 - #left entity : 14951, #right entity: 12842
+INFO - 05/07/26 17:48:05 - 0:00:02 - #left entity not in train set: 12382, #right entity not in train set: 10273
+INFO - 05/07/26 17:48:07 - 0:00:04 - relation feature shape:(27793, 1000)
+INFO - 05/07/26 17:48:08 - 0:00:05 - attribute feature shape:(27793, 341)
+INFO - 05/07/26 17:48:08 - 0:00:05 - -----dataset summary-----
+INFO - 05/07/26 17:48:08 - 0:00:05 - dataset:		 /data0/hwx/OTMEA/data/mmkg/FBDB15K/norm
+INFO - 05/07/26 17:48:08 - 0:00:05 - triple num:	 691241
+INFO - 05/07/26 17:48:08 - 0:00:05 - entity num:	 27793
+INFO - 05/07/26 17:48:08 - 0:00:05 - relation num:	 1624
+INFO - 05/07/26 17:48:08 - 0:00:05 - train ill num:	 2569 	 test ill num:	 10277
+INFO - 05/07/26 17:48:08 - 0:00:05 - -------------------------
+/data0/hwx/OTMEA/code/OTMEA/src/utils.py:237: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:654.)
+  return torch.sparse.FloatTensor(indices, values, shape)
+INFO - 05/07/26 17:48:09 - 0:00:06 - Random init...
+INFO - 05/07/26 17:48:09 - 0:00:06 - total params num: 11026811
+INFO - 05/07/26 17:48:09 - 0:00:06 - warmup_steps: 75
+INFO - 05/07/26 17:48:09 - 0:00:06 - total_steps: 500
+INFO - 05/07/26 17:48:09 - 0:00:06 - weight_decay: 0.0001
+0
+loading raw data...
+getting a sparse tensor r_adj...
+  0%|          | 0/500 [00:00<?, ?it/s]Train | Ep [0/500] Step [2/500] LR [0.00001] Loss 93.83270 :   0%|          | 0/500 [00:01<?, ?it/s]Train | Ep [0/500] Step [2/500] LR [0.00001] Loss 93.83270 :   0%|          | 0/500 [00:02<?, ?it/s]
+Traceback (most recent call last):
+  File "/data0/hwx/OTMEA/code/OTMEA/main.py", line 576, in <module>
+    runner.run()
+  File "/data0/hwx/OTMEA/code/OTMEA/main.py", line 231, in run
+    self.eval()
+  File "/data0/hwx/OTMEA/code/OTMEA/main.py", line 356, in eval
+    self._test(test_left, test_right, last_epoch=last_epoch, save_name=save_name)
+  File "/data0/hwx/OTMEA/code/OTMEA/main.py", line 378, in _test
+    final_emb = F.normalize(final_emb)
+                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/data0/hwx/anaconda3/lib/python3.12/site-packages/torch/nn/functional.py", line 5486, in normalize
+    denom = input.norm(p, dim, keepdim=True).clamp_min(eps).expand_as(input)
+            ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute 'norm'
